@@ -5,12 +5,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-
-// Add DbContext using SQLite
 builder.Services.AddDbContext<PersonMVCContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("PersonMVCContext") ?? throw new InvalidOperationException("Connection string 'PersonMVCContext' not found.")));
-
-
 
 var app = builder.Build();
 

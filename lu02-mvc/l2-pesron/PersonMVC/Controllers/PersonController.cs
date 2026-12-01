@@ -19,15 +19,15 @@ public class PersonController : Controller
     }
 
     // GET: PERSONS/Details/5
-    public async Task<IActionResult> Details(System.Guid? personid)
+    public async Task<IActionResult> Details(System.Guid? id)
     {
-        if (personid == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var person = await _context.Person
-            .FirstOrDefaultAsync(m => m.PersonId == personid);
+            .FirstOrDefaultAsync(m => m.Id == id);
         if (person == null)
         {
             return NotFound();
@@ -47,7 +47,7 @@ public class PersonController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("PersonId,Name,Age")] Person person)
+    public async Task<IActionResult> Create([Bind("Id,Name,Age")] Person person)
     {
         if (ModelState.IsValid)
         {
@@ -59,14 +59,14 @@ public class PersonController : Controller
     }
 
     // GET: PERSONS/Edit/5
-    public async Task<IActionResult> Edit(System.Guid? personid)
+    public async Task<IActionResult> Edit(System.Guid? id)
     {
-        if (personid == null)
+        if (id == null)
         {
             return NotFound();
         }
 
-        var person = await _context.Person.FindAsync(personid);
+        var person = await _context.Person.FindAsync(id);
         if (person == null)
         {
             return NotFound();
@@ -79,9 +79,9 @@ public class PersonController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(System.Guid? personid, [Bind("PersonId,Name,Age")] Person person)
+    public async Task<IActionResult> Edit(System.Guid? id, [Bind("Id,Name,Age")] Person person)
     {
-        if (personid != person.PersonId)
+        if (id != person.Id)
         {
             return NotFound();
         }
@@ -95,7 +95,7 @@ public class PersonController : Controller
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!PersonExists(person.PersonId))
+                if (!PersonExists(person.Id))
                 {
                     return NotFound();
                 }
@@ -110,15 +110,15 @@ public class PersonController : Controller
     }
 
     // GET: PERSONS/Delete/5
-    public async Task<IActionResult> Delete(System.Guid? personid)
+    public async Task<IActionResult> Delete(System.Guid? id)
     {
-        if (personid == null)
+        if (id == null)
         {
             return NotFound();
         }
 
         var person = await _context.Person
-            .FirstOrDefaultAsync(m => m.PersonId == personid);
+            .FirstOrDefaultAsync(m => m.Id == id);
         if (person == null)
         {
             return NotFound();
@@ -130,9 +130,9 @@ public class PersonController : Controller
     // POST: PERSONS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(System.Guid? personid)
+    public async Task<IActionResult> DeleteConfirmed(System.Guid? id)
     {
-        var person = await _context.Person.FindAsync(personid);
+        var person = await _context.Person.FindAsync(id);
         if (person != null)
         {
             _context.Person.Remove(person);
@@ -142,8 +142,8 @@ public class PersonController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private bool PersonExists(System.Guid? personid)
+    private bool PersonExists(System.Guid? id)
     {
-        return _context.Person.Any(e => e.PersonId == personid);
+        return _context.Person.Any(e => e.Id == id);
     }
 }

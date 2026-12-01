@@ -4,12 +4,14 @@ namespace PersonMVC.Models;
 
 public class Person
 {
-    public Guid PersonId { get; set; }
+    public Guid Id { get; set; }
 
     [Required]
     [StringLength(60, MinimumLength = 3)]
-    public string Name { get; set; }
+    public required string Name { get; set; }
 
     [Range(1, 100)]
     public int Age { get; set; }
+
+    public Student? Student { get; set; }
 }
