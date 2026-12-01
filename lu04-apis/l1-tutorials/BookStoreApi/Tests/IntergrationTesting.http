@@ -1,0 +1,6 @@
+### Get all Books
+GET http://localhost:5248/api/books/
+
+
+### Get a book by ID
+GET http://localhost:5273/api/books/67d07d78339e8b69e406329f

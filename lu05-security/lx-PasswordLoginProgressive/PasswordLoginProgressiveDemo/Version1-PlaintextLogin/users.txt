@@ -1,0 +1,5 @@
+Email,Password
+john@test.com,password123
+sarah@test.com,ilovecats
+admin@store.com,admin123
+mike@test.com,football

@@ -1,0 +1,33 @@
+﻿@model SmartHome.Models.Thermostat
+
+<div class="container mt-5 text-center" style="max-width: 400px;">
+    <div class="card shadow-sm p-4">
+        <h3>Smart Home Hub</h3>
+        <hr />
+
+        @* Razor Logic: Change text color based on bill amount *@
+        <div class="mb-3">
+            <h5>Current Bill: 
+                <span class="@(Model.EnergyBill > 600 ? "text-danger" : "text-success")">
+                    $@Model.EnergyBill
+                </span>
+            </h5>
+        </div>
+
+        @if (Model.TargetTemp > 0)
+        {
+            <div class="alert alert-info py-2">
+                <small>Weather Target: @Model.TargetTemp°</small><br/>
+                <strong>@Model.Feedback</strong>
+            </div>
+        }
+
+        <form asp-action="SetTemp" method="post">
+            <label class="form-label">Adjust Thermostat (60° - 80°)</label>
+            <input type="number" name="userTemp" class="form-control mb-3 text-center" 
+                   value="70" min="60" max="80" required />
+            
+            <button type="submit" class="btn btn-primary w-100">Apply Setting</button>
+        </form>
+    </div>
+</div>
