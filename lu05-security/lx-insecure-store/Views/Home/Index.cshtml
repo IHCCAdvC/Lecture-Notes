@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-4 mb-4 bg-light rounded-3">
+    <h1>Insecure Store</h1>
+    <p class="lead">This is an intentionally vulnerable MVC application for classroom security demonstrations.</p>
+    <p>We will break this app, explain why it breaks, and then fix each problem one at a time.</p>
+</div>
+
+<div class="security-warning">
+    <h3>Current Security Report</h3>
+    <ul>
+        <li>❌ Plain-text passwords</li>
+        <li>❌ SQL injection in login</li>
+        <li>❌ XSS in product reviews</li>
+        <li>❌ Overposting in product edit</li>
+        <li>❌ Broken authorization for admin page</li>
+        <li>❌ Broken object-level authorization for orders</li>
+        <li>❌ Missing anti-forgery protections on some actions</li>
+    </ul>
+</div>

@@ -1,0 +1,38 @@
+@model InsecureStore.Models.Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h1>Edit Product</h1>
+
+<div class="alert alert-warning">
+    Overposting Demo: this form only shows Name, Description, and Price, but the controller accepts the entire Product model.
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+</form>
+
+<hr />
+<p>Use DevTools or an HTTP client to add fields like:</p>
+<pre>IsFeatured=true
+IsAdminOnly=true
+InternalCost=0.01
+Discontinued=false</pre>

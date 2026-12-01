@@ -1,0 +1,63 @@
+@using InsecureStore.Models
+@{
+    ViewData["Title"] = "Admin";
+    var products = ViewBag.Products as List<Product> ?? new List<Product>();
+    var users = ViewBag.Users as List<User> ?? new List<User>();
+}
+
+<h1>Admin Panel</h1>
+
+<div class="alert alert-danger">
+    Broken Authorization Demo: this page is supposed to be admin-only, but anyone can access it.
+</div>
+
+<h2>Users</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Display Name</th>
+            <th>Admin?</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in users)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.DisplayName</td>
+                <td>@user.IsAdmin</td>
+                <td>
+                    <form asp-action="DeleteUser" method="post">
+                        <input type="hidden" name="id" value="@user.UserId" />
+                        <button class="btn btn-sm btn-danger">Delete User</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Products</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Internal Cost</th>
+            <th>Admin Only?</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.InternalCost.ToString("C")</td>
+                <td>@product.IsAdminOnly</td>
+            </tr>
+        }
+    </tbody>
+</table>

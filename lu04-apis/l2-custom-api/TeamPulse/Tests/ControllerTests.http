@@ -1,0 +1,54 @@
+@baseURL = http://localhost:5251/api
+# https://www.youtube.com/watch?v=mwiHAukbWjM 
+### Create a new ticket
+POST {{baseURL}}/tickets/
+Content-Type: application/json
+
+{
+  "title": "{{$random.lorem.sentence}}",
+  "description": "{{$random.lorem.paragraph}}",
+  "points": {{$random.integer(1,20)}},
+  "comments": [],
+  "author": "{{$random.address.firstName + $random.address.lastName}}",
+  "status": "ToDo"
+}
+
+### Get the ticket we just added
+GET {{baseURL}}/tickets/67d83663a824dd124a152d16
+
+### Get all tickets
+GET {{baseURL}}/tickets
+
+### Update ticket status
+PUT {{baseURL}}/tickets/status
+Content-Type: application/json
+
+{
+  "id": "67d83650a824dd124a152d15",
+  "status": "InProgress"
+}
+
+
+
+### Update entire ticket
+PUT {{baseURL}}/tickets/{response.body.id} HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": "{response.body.id}",
+  "title": "Updated Test Ticket",
+  "description": "Updated test description",
+  "points": 5,
+  "comments": [],
+  "author": "John Doe",
+  "status": "InProgress"
+}
+
+### Delete a ticket
+DELETE {{baseURL}}/tickets/{response.body.id} HTTP/1.1
+
+### Error handling - Invalid status
+PUT {{baseURL}}/tickets/{response.body.id}/status HTTP/1.1
+Content-Type: application/json
+
+"InvalidStatus"

@@ -1,0 +1,34 @@
+{
+    "employees": [
+        {
+            "id": 1,
+            "name": "John Smith",
+            "title": "Senior Developer",
+            "department": "Engineering"
+        },
+        {
+            "id": 2,
+            "name": "Jane Doe",
+            "title": "Product Manager",
+            "department": "Product"
+        },
+        {
+            "id": 3,
+            "name": "Bob Johnson",
+            "title": "DevOps Engineer",
+            "department": "Infrastructure"
+        },
+        {
+            "id": 4,
+            "name": "Alice Brown",
+            "title": "UX Designer",
+            "department": "Design"
+        },
+        {
+            "id": 5,
+            "name": "Mike Wilson",
+            "title": "Quality Assurance",
+            "department": "QA"
+        }
+    ]
+}

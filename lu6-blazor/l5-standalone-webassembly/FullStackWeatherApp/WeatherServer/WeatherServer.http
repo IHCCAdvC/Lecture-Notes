@@ -1,0 +1,15 @@
+@HostAddress = http://localhost:5066/api/Weather
+
+//TODO fix these tests
+
+GET {{HostAddress}}/weatherforecast/
+Accept: application/json
+
+### GET ALL 
+GET {{HostAddress}}
+
+### GET By ID
+GET {{HostAddress}}/1
+
+### GET By City 
+GET {{HostAddress}}/city/Ottumwa

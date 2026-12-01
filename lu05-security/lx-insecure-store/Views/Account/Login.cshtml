@@ -1,0 +1,35 @@
+@model InsecureStore.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h1>Login</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<div class="alert alert-warning">
+    <strong>Demo accounts:</strong><br />
+    admin@test.com / Password123!<br />
+    customer@test.com / Password123!
+</div>
+
+<form asp-action="Login" method="post">
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" type="password" />
+    </div>
+
+    <button class="btn btn-primary">Login</button>
+</form>
+
+<hr />
+<p><strong>SQL Injection Demo:</strong> Try using this as the email:</p>
+<pre>' OR 1=1 --</pre>

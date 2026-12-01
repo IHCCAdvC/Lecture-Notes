@@ -1,0 +1,32 @@
+﻿@page
+@using System.Text.Json
+@{
+    //runs when pages loads
+    string? employeesData = System.IO.File.ReadAllText("Data/employees.json");
+    JsonElement employees = JsonDocument.Parse(employeesData).RootElement.GetProperty("employees");
+}
+
+<h1>Employee List</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Title</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(JsonElement employee in employees.EnumerateArray())
+        {
+            <tr>
+                <td>@employee.GetProperty("name").GetString()</td>
+                <td>@employee.GetProperty("title").GetString()</td>
+                <td>@employee.GetProperty("department").GetString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- working -->
+<a href="@Url.Content("~/Home")"  class="btn btn-secondary">Travel to another page (Home)</a>

@@ -1,0 +1,19 @@
+@model InsecureStore.Models.Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h1>Order Details</h1>
+
+<div class="alert alert-danger">
+    Broken Object-Level Authorization Demo: users can view this order just by knowing the URL.
+</div>
+
+<p><strong>Order Id:</strong> @Model.OrderId</p>
+<p><strong>User:</strong> @Model.User?.Email</p>
+<p><strong>Item:</strong> @Model.ItemName</p>
+<p><strong>Total:</strong> @Model.Total.ToString("C")</p>
+<p><strong>Status:</strong> @Model.Status</p>
+<p><strong>Created:</strong> @Model.CreatedAt</p>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

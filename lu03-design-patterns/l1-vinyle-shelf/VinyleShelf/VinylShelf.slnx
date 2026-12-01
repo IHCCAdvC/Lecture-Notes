@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VinylShelf.Api/VinylShelf.Api.csproj" />
+  <Project Path="VinylShelf.Core/VinylShelf.Core.csproj" />
+</Solution>

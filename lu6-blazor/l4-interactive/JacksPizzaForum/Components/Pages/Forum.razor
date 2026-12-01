@@ -1,0 +1,43 @@
+@page "/forum/{id:int}"
+@rendermode InteractiveServer
+@using JacksPizzaForum.Data
+@using JacksPizzaForum.Model
+@using Microsoft.EntityFrameworkCore
+@inject ForumContext DbContext
+
+<h1>Forum: @Posts?.Name</h1>
+<p>@Posts?.Description</p>
+
+<div class="post-list">
+    @if (Posts != null)
+    {
+        @foreach (var post in Posts.Posts)
+        {
+            <div class="post-card">
+                <img src="@post.ImageUrl" alt="@post.Title" />
+                <h3>@post.Title</h3>
+                <p class="poster">By @post.PosterName</p>
+                <p class="date">@post.CreatedDate.ToString("MMM dd, yyyy")</p>
+                <p>@post.Body</p>
+            </div>
+        }
+    }
+    else
+    {
+        <p>Forum not found.</p>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Model.Forum? Posts { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Posts = await DbContext.Forums
+            .Include(f => f.Posts)
+            .FirstOrDefaultAsync(f => f.Id == Id);
+    }
+}

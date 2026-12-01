@@ -1,0 +1,30 @@
+﻿@page "/"
+@using JacksPizzaForum.Data
+@using Microsoft.EntityFrameworkCore
+@inject ForumContext DbContext
+
+<h1>Forums</h1>
+
+<div class="forum-list">
+    @foreach (var forum in Forums)
+    {
+        <div class="forum-card">
+            <h2>@forum.Name</h2>
+            <p>@forum.Description</p>
+            <p>Posts: @forum.Posts.Count</p>
+            <a href="@($"/forum/{forum.Id}")">View Forum</a>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Model.Forum> Forums { get; set; } = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        Forums = await DbContext.Forums
+            .Include(f => f.Posts)
+            .ToListAsync();
+        Console.WriteLine(Forums);
+    }
+}

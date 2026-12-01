@@ -1,0 +1,10 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+/.idea
+/PersonMVC.db
+/PersonMVC.db-shm
+/PersonMVC.db-wal
+/Migrations
