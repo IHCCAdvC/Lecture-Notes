@@ -1,0 +1,16 @@
+{
+    "employees": [
+        {
+            "id": 1,
+            "name": "John Smith",
+            "title": "Senior Developer",
+            "department": "Engineering"
+        },
+        {
+            "id": 2,
+            "name": "Sarah Johnson",
+            "title": "Project Manager",
+            "department": "Operations"
+        }
+    ]
+}

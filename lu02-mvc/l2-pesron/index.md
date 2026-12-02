@@ -238,7 +238,7 @@ The dropdown contains people who are not already students.
 
 Replace [`Views/Student/Create.cshtml`](PersonMVC/Views/Student/Create.cshtml) with:
 
-```cshtml
+```html
 @model PersonMVC.Models.Student
 
 @{
